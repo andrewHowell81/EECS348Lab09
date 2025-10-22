@@ -164,38 +164,60 @@ int main()
 
     ifstream myfile(filename);
 
-    int n;
-    myfile >> n;
-    vector<vector<int>> matrix1;
-    for (int i=0; i<n; i++)
-    {
-        vector<int> row;
-        for(int j=0; j<n; j++)
+    if (myfile.is_open()){
+        int n;
+        myfile >> n;
+        vector<vector<int>> matrix1;
+        for (int i=0; i<n; i++)
         {
-            int next;
-            myfile >> next;
-            row.push_back(next);
-        } 
-        matrix1.push_back(row);
+            vector<int> row;
+            for(int j=0; j<n; j++)
+            {
+                int next;
+                myfile >> next;
+                row.push_back(next);
+            } 
+            matrix1.push_back(row);
+        }
+
+        vector<vector<int>> matrix2;
+        for (int i=0; i<n; i++)
+        {
+            vector<int> row;
+            for(int j=0; j<n; j++)
+            {
+                int next;
+                myfile >> next;
+                row.push_back(next);
+            } 
+            matrix2.push_back(row);
+        }
+    }
+    else
+    {
+        cout << "File not found: exiting...\n";
+        return 0;
     }
 
-    vector<vector<int>> matrix2;
-    for (int i=0; i<n; i++)
+    while (1)
     {
-        vector<int> row;
-        for(int j=0; j<n; j++)
-        {
-            int next;
-            myfile >> next;
-            row.push_back(next);
-        } 
-        matrix2.push_back(row);
+        cout << "Your matrices are: ";
+        cout << "Matrix 1:\n";
+        printMatrix(matrix1);
+        cout << "Matrix 2:\n";
+        printMatrix(matrix2);
+        cout << "Enter a number for the command you wish to execute\n";
+        cout << "1: Matrix 1 + Matrix 2\n";
+        cout << "2: Matrix 1 * Matrix 2\n";
+        cout << "3: Calculate Matrix diagonals\n";
+        cout << "4: Swap Matrix rows\n";
+        cout << "5: Swap Matrix Columns\n";
+        cout << "6: Update a Matrix\n";
+        cout << "7: quit\n";
+        cout << "Column: ";
+        int userInput;
+        cin >> userInput;
     }
-
-    cout << "Matrix 1:\n";
-    printMatrix(matrix1);
-    cout << "Matrix 2:\n";
-    printMatrix(matrix2);
 
     cout << "Matrix 1 + Matrix 2:\n";
     addMatrix(matrix1,matrix2);
