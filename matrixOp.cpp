@@ -39,6 +39,7 @@ vector<vector<int>> addMatrix(vector<vector<int>> matrix1, vector<vector<int>> m
             result.push_back(row);
         }
     }
+    printMatrix(result);
     return result;
 } 
 
@@ -65,7 +66,94 @@ vector<vector<int>>  multMatrix(vector<vector<int>> matrix1, vector<vector<int>>
             result.push_back(row);
         }
     }
+    printMatrix(result);
     return result;
+}
+
+vector<int> getDiagonals(vector<vector<int>> matrix)
+{
+    int size = matrix.size();
+
+    vector<int> result; 
+    int sumMain = 0;
+    int sumSec = 0;
+    for (int i = 0; i<size; i++)
+    {
+        sumMain += matrix[i][i];
+        sumSec += matrix[i][size-i-1];
+    }
+    result.push_back(sumMain);
+    result.push_back(sumSec);
+    cout << "Main: " << result[0] << "\n"; 
+    cout << "Secondary: " << result[1] << "\n";
+    return result;
+}
+
+vector<vector<int>> swapRow(vector<vector<int>> matrix, int row1, int row2)
+{
+    vector<vector<int>> result;
+    int size = matrix.size();
+    for (int i=0; i<size; i++)
+    {
+        vector<int> row;
+        for(int j=0; j<size; j++)
+        {
+            if (i == row1)
+            {
+                row.push_back(matrix[row2][j]);
+            }
+            else if (i == row2)
+            {
+                row.push_back(matrix[row1][j]);
+            }
+            else
+            {
+                row.push_back(matrix[i][j]);
+            }
+        } 
+        result.push_back(row);
+    }
+    printMatrix(result);
+    return result;
+}
+
+vector<vector<int>> swapCol(vector<vector<int>> matrix, int col1, int col2)
+{
+    vector<vector<int>> result;
+    int size = matrix.size();
+    for (int i=0; i<size; i++)
+    {
+        vector<int> row;
+        for(int j=0; j<size; j++)
+        {
+            if (j == col1)
+            {
+                row.push_back(matrix[i][col2]);
+            }
+            else if (j == col2)
+            {
+                row.push_back(matrix[i][col1]);
+            }
+            else
+            {
+                row.push_back(matrix[i][j]);
+            }
+        } 
+        result.push_back(row);
+    }
+    printMatrix(result);
+    return result;
+}
+
+vector<vector<int>> updateMatrix(vector<vector<int>> matrix, int row, int col, int val)
+{
+    int size = matrix.size();
+    if (row<size && col<size)
+    {
+        matrix[row][col] = val;
+    }
+    printMatrix(matrix);
+    return matrix;
 }
 
 int main() 
@@ -110,10 +198,22 @@ int main()
     printMatrix(matrix2);
 
     cout << "Matrix 1 + Matrix 2:\n";
-    printMatrix(addMatrix(matrix1,matrix2));
+    addMatrix(matrix1,matrix2);
 
     cout << "Matrix 1 * Matrix 2:\n";
-    printMatrix(multMatrix(matrix1,matrix2));
+    multMatrix(matrix1,matrix2);
+
+    cout << "Matrix diagonals:\n";
+    getDiagonals(matrix1);
+
+    cout << "Swap Rows:\n";
+    swapRow(matrix1, 1, 2);
+
+    cout << "Swap Columns:\n";
+    swapCol(matrix1, 1, 2);
+
+    cout << "Update Matrix:\n";
+    updateMatrix(matrix1,0,0,67);
 
     return 0;
 }
