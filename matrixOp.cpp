@@ -117,7 +117,7 @@ vector<vector<int>> swapRow(vector<vector<int>> matrix, int row1, int row2)
     return result;
 }
 
-vector<vector<int>> swapCol(vector<vector<int>> matrix, int col1, int col2)
+vector<vector<int>> swapCol(vector<vector<int>> &matrix, int col1, int col2)
 {
     vector<vector<int>> result;
     int size = matrix.size();
@@ -145,15 +145,38 @@ vector<vector<int>> swapCol(vector<vector<int>> matrix, int col1, int col2)
     return result;
 }
 
-vector<vector<int>> updateMatrix(vector<vector<int>> matrix, int row, int col, int val)
+vector<vector<int>>* updateMatrix(vector<vector<int>>* matrix, int row, int col, int val)
 {
-    int size = matrix.size();
+    int size = (*matrix).size();
     if (row<size && col<size)
     {
-        matrix[row][col] = val;
+        (*matrix)[row][col] = val;
     }
-    printMatrix(matrix);
+    printMatrix(*matrix);
     return matrix;
+}
+
+vector<vector<int>>* getMatrix(vector<vector<int>>* matrix1, vector<vector<int>>* matrix2)
+{
+    int userInput;
+    vector<vector<int>>* matrixPtr;
+    cout << "Enter the matrix you would like to edit: \n";
+    cout << "Matrix: ";
+    cin >> userInput;
+    switch (userInput)
+    {
+        case 1:
+            matrixPtr = matrix1;
+            break;
+        case 2:
+            matrixPtr = matrix2;
+            break;
+        default:
+            cout << "Unexpected input, enter a 1 or 2\n";
+            return getMatrix(matrix1,matrix2);
+            break;
+    }
+    return matrixPtr;
 }
 
 int main() 
@@ -163,11 +186,12 @@ int main()
     cin >> filename;
 
     ifstream myfile(filename);
+    vector<vector<int>> matrix1;
+    vector<vector<int>> matrix2;
 
     if (myfile.is_open()){
         int n;
         myfile >> n;
-        vector<vector<int>> matrix1;
         for (int i=0; i<n; i++)
         {
             vector<int> row;
@@ -179,8 +203,6 @@ int main()
             } 
             matrix1.push_back(row);
         }
-
-        vector<vector<int>> matrix2;
         for (int i=0; i<n; i++)
         {
             vector<int> row;
@@ -201,7 +223,7 @@ int main()
 
     while (1)
     {
-        cout << "Your matrices are: ";
+        cout << "Your matrices are: \n";
         cout << "Matrix 1:\n";
         printMatrix(matrix1);
         cout << "Matrix 2:\n";
@@ -213,29 +235,88 @@ int main()
         cout << "4: Swap Matrix rows\n";
         cout << "5: Swap Matrix Columns\n";
         cout << "6: Update a Matrix\n";
-        cout << "7: quit\n";
-        cout << "Column: ";
+        cout << "7: Exit\n";
+        cout << "Command: ";
+
         int userInput;
+        int n;
         cin >> userInput;
+        switch(userInput) {
+            vector<vector<int>>* matrixPtr;
+            case 1:
+                cout << "Matrix 1 + Matrix 2:\n";
+                addMatrix(matrix1,matrix2);
+                break;
+            case 2:
+                cout << "Matrix 1 * Matrix 2:\n";
+                multMatrix(matrix1,matrix2);
+                break;
+            case 3: 
+                cout << "Matrix diagonals:\n";
+                getDiagonals(matrix1);
+                break;
+            case 4: 
+                int row1;
+                int row2;
+                cout << "Swap Rows:\n";
+                matrixPtr = getMatrix(&matrix1, &matrix2);
+                cout << "Enter the two rows you would like to swap: \n";
+                cout << "row 1: ";
+                cin >> row1;
+                cout << "row 2: ";
+                cin >> row2;
+                n = (*matrixPtr).size();
+                if (row1<n && row2<n)
+                {
+                    *matrixPtr = swapRow(*matrixPtr, row1, row2);
+                }
+                else{
+                    cout << "Invalid row numbers\n";
+                }
+                break;
+            case 5:
+                int col1;
+                int col2;
+                cout << "Swap Columns:\n";
+                matrixPtr = getMatrix(&matrix1, &matrix2);
+                cout << "Enter the two rows you would like to swap: \n";
+                cout << "col 1: ";
+                cin >> col1;
+                cout << "col 2: ";
+                cin >> col2;
+                n = (*matrixPtr).size();
+                if (col1<n && col2<n)
+                {
+                    *matrixPtr = swapCol(*matrixPtr, col1, col2);
+                }
+                else{
+                    cout << "Invalid col numbers\n";
+                }
+                break;
+            case 6: 
+                int r;
+                int c;
+                int val;
+                cout << "Update Matrix:\n";
+                matrixPtr = getMatrix(&matrix1, &matrix2);
+                cout << "Enter the row and column to change:\n";
+                cout << "row: ";
+                cin >> r;
+                cout << "column: ";
+                cin >> c;
+                cout << "new value:";
+                cin >> val;
+                if (r<n && c<n)
+                {
+                    updateMatrix(matrixPtr,r,c,val);
+                }
+                break;
+            case 7: 
+                cout << "Exiting...\n";
+                return 0;
+            default:
+                cout << "Please enter a value between 1 and 7";
+        }
+        cout << "-------------------------------\n";
     }
-
-    cout << "Matrix 1 + Matrix 2:\n";
-    addMatrix(matrix1,matrix2);
-
-    cout << "Matrix 1 * Matrix 2:\n";
-    multMatrix(matrix1,matrix2);
-
-    cout << "Matrix diagonals:\n";
-    getDiagonals(matrix1);
-
-    cout << "Swap Rows:\n";
-    swapRow(matrix1, 1, 2);
-
-    cout << "Swap Columns:\n";
-    swapCol(matrix1, 1, 2);
-
-    cout << "Update Matrix:\n";
-    updateMatrix(matrix1,0,0,67);
-
-    return 0;
 }

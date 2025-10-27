@@ -7,4 +7,4 @@ run1:
 	./task1
 
 clean: # defines a function for cleaning current directory of .o files and prog executable
-	rm -rf *.o task1 task2
+	rm -rf *.o task1
